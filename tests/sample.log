@@ -1,0 +1,20 @@
+# Synthetic Log for SentinelLog Testing
+
+# Public IPs (Should be extracted and kept)
+1.1.1.1 - - [10/Oct/2000:13:55:36 -0700] "GET / HTTP/1.0" 200 2326
+8.8.8.8 - - [10/Oct/2000:13:55:36 -0700] "GET / HTTP/1.0" 200 2326
+142.250.190.46 - - [10/Oct/2000:13:55:36 -0700] "GET / HTTP/1.0" 200 2326
+8.8.8.8 - - [10/Oct/2000:13:55:37 -0700] "POST /login HTTP/1.0" 401 1234  # Duplicate for counting test
+
+# Private/Internal IPs (Should be extracted but filtered out)
+10.0.0.5 - - [10/Oct/2000:13:55:36 -0700] "GET / HTTP/1.0" 200 2326
+172.16.5.4 - - [10/Oct/2000:13:55:36 -0700] "GET / HTTP/1.0" 200 2326
+192.168.1.100 - - [10/Oct/2000:13:55:36 -0700] "GET / HTTP/1.0" 200 2326
+127.0.0.1 - - [10/Oct/2000:13:55:36 -0700] "GET / HTTP/1.0" 200 2326
+
+# Invalid/Malformed IPs (Should not be extracted)
+999.999.999.999 - - [10/Oct/2000:13:55:36 -0700] "GET / HTTP/1.0" 200 2326
+256.256.256.256 - - [10/Oct/2000:13:55:36 -0700] "GET / HTTP/1.0" 200 2326
+1.2.3.4.5 - - [10/Oct/2000:13:55:36 -0700] "GET / HTTP/1.0" 200 2326
+123.456.78.9 - - [10/Oct/2000:13:55:36 -0700] "GET / HTTP/1.0" 200 2326
+abc.def.ghi.jkl - - [10/Oct/2000:13:55:36 -0700] "GET / HTTP/1.0" 200 2326

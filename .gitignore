@@ -1,0 +1,9 @@
+.env
+tests/.env
+venv/
+__pycache__/
+*.pyc
+cache.json
+threat_report.csv
+full_coverage.csv
+dropped_ips.log
