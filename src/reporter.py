@@ -49,11 +49,10 @@ def generate_reports(enriched_data: list[dict], high_thresh: int = 75, med_thres
     # Write Threat Report (CSV)
     fieldnames = ['IP Address', 'Hit Count', 'Abuse Score', 'Risk Tier', 'Country', 'Usage Type', 'Last Reported', 'Recommended Action']
     
-    if threat_ips:
-        with open('threat_report.csv', 'w', newline='', encoding='utf-8') as f:
-            writer = csv.DictWriter(f, fieldnames=fieldnames)
-            writer.writeheader()
-            writer.writerows(threat_ips)
+    with open('threat_report.csv', 'w', newline='', encoding='utf-8') as f:
+        writer = csv.DictWriter(f, fieldnames=fieldnames)
+        writer.writeheader()
+        writer.writerows(threat_ips)
             
     # Write Full Coverage (CSV)
     with open('full_coverage.csv', 'w', newline='', encoding='utf-8') as f:

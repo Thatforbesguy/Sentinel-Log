@@ -1,11 +1,13 @@
 import sys
 import os
+# pyrefly: ignore [missing-import]
 import pytest
 
-# Add src to python path for testing (mostly for runtime if needed)
+# Add src to python path for testing
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '../src')))
 
-from src.parser import extract_ips, is_public_ip
+# pyrefly: ignore [missing-import]
+from parser import extract_ips, is_public_ip
 
 def test_extract_ips():
     # Valid IPs
