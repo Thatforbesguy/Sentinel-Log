@@ -1,9 +1,25 @@
+# Environment & secrets
 .env
 tests/.env
+
+# Python
 venv/
 __pycache__/
 *.pyc
+.pytest_cache/
+
+# Generated output files
 cache.json
 threat_report.csv
 full_coverage.csv
 dropped_ips.log
+
+# Downloaded/generated log files (keep only sample.log)
+tests/auth.log
+tests/real_access.log
+tests/sample_honeypot.log
+*.log.gz
+
+# Internal planning docs
+SentinelLog_Revised_Plan.md
+walkthrough.md
